@@ -100,7 +100,7 @@
                         Create an account on <b class="hover:scale-105 transition-all duration-300"><a href="https://ieee-pdf-express.org/" target="_blank">https://ieee-pdf-express.org</a></b>.
                     </li>
                     <li>
-                        Enter the ICTS 2027 Conference ID (to be announced).
+                        Enter the ICTS 2027 Conference ID (to be continued).
                     </li>  
                     <li>
                         Upload your paper!
@@ -245,7 +245,7 @@
             <br></br>
             <div>
                 <p class="visible item-center lg:block lg:text-left text-center">
-                    <span class="font-bold">Dr. Kelly Rossa Sungkono, S.Kom., M.Kom. (General Chair)</span><br>
+                    <span class="font-bold">Dr. Kelly Rossa Sungkono (General Chair)</span><br>
                     Department of Informatics, Faculty of <br>
                     Information Technology, <br>
                     Institut Teknologi Sepuluh Nopember (ITS) <br>

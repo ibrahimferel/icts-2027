@@ -33,7 +33,7 @@ class PublicPagesTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('ICTS 2027', false);
-        $response->assertSee('Dr. Kelly Rossa Sungkono, S.Kom., M.Kom.', false);
+        $response->assertSee('Dr. Kelly Rossa Sungkono', false);
         $response->assertSee('Empowering the Future through Intelligent and Connected Technologies', false);
     }
 

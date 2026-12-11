@@ -243,7 +243,7 @@
             <br></br>
             <div>
                 <p class="visible item-center lg:block lg:text-left text-center">
-                    <span class="font-bold">Dr. Kelly Rossa Sungkono, S.Kom., M.Kom. (General Chair)</span><br>
+                    <span class="font-bold">Dr. Kelly Rossa Sungkono (General Chair)</span><br>
                     Department of Informatics, Faculty of <br>
                     Information Technology, <br>
                     Institut Teknologi Sepuluh Nopember (ITS) <br>

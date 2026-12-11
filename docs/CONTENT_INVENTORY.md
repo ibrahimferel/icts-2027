@@ -33,7 +33,7 @@ Key finding: production (S3) is newer than the repository (S1). The 2025 code an
 | Dates | 29 to 30 September 2027 | Brief | No |
 | Location | Lombok, Indonesia | Brief | Chair: venue name and co-host, if any |
 | Slogan | "Empowering the Future through Intelligent and Connected Technologies" | Brief | No |
-| General Chair | Dr. Kelly Rossa Sungkono, S.Kom., M.Kom. | Brief, photo S7 | Chair: affiliation line and photo use |
+| General Chair | Dr. Kelly Rossa Sungkono | Brief, photo S7 | Chair: affiliation line and photo use |
 | Technical Program Committee | Nurul Fajrin Ariyani, S.Kom., M.Sc. | Brief, photo S7 | Chair: affiliation line and photo use |
 | Student Committee | Ibrahim Ferel (Institut Teknologi Sepuluh Nopember, Indonesia); Kemas Muhammad Athariq (Institut Teknologi Sepuluh Nopember, Indonesia) | Brief | No |
 
