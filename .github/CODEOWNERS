@@ -1,0 +1,5 @@
+# Every change needs review from a code owner (enforced only if branch protection requires it).
+*                       @kemasathariq @ibrahimferel
+/docs/                  @kemasathariq @ibrahimferel
+/.github/               @kemasathariq @ibrahimferel
+/public_html/conf/icts/resources/views/  @kemasathariq @ibrahimferel

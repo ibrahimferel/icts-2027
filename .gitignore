@@ -1,0 +1,10 @@
+# Root-level ignores. The Laravel app has its own .gitignore in public_html/conf/icts/.
+.DS_Store
+Thumbs.db
+.vercel
+node_modules/
+*.log
+*.zip
+*.tar.gz
+*.sql
+backup*/

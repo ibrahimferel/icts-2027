@@ -1,0 +1,40 @@
+name: Content update
+description: Change conference information (dates, fees, committee, speakers, text, images).
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Official conference information must come from the General Chair or an authorised committee member.
+        Do not request publication of unconfirmed information.
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      placeholder: Committee page, General Committee section
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current content
+  - type: textarea
+    id: new
+    attributes:
+      label: New content (exact wording)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source of the information
+      description: Who confirmed it, and where (email, meeting notes, letter). Do not paste personal contact details.
+    validations:
+      required: true
+  - type: dropdown
+    id: approval
+    attributes:
+      label: Approved by the General Chair?
+      options: ['Yes', 'Not yet', 'Not required (typo or formatting only)']
+    validations:
+      required: true

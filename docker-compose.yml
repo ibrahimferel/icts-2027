@@ -1,0 +1,11 @@
+# Local dev only — lives outside public_html so it is never deployed.
+# PHP 8.0 matches the production cPanel handler (ea-php80).
+services:
+  app:
+    image: php:8.0-cli
+    working_dir: /app
+    volumes:
+      - ./public_html/conf/icts:/app
+    ports:
+      - "8000:8000"
+    command: php artisan serve --host=0.0.0.0 --port=8000

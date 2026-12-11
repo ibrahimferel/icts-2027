@@ -1,0 +1,24 @@
+# Weekly dependency audit so new advisories are noticed even without code changes.
+name: Weekly dependency audit
+
+on:
+  schedule:
+    - cron: '0 1 * * 1' # Monday 01:00 UTC = 08:00 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: public_html/conf/icts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - run: composer audit --locked --no-interaction --format=table

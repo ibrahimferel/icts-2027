@@ -1,0 +1,29 @@
+name: Development task
+description: Planned engineering or design work.
+labels: [task]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner
+      options: [Thoriq, Ferel, Unassigned]
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Project phase
+      options: ['0 Discovery', '1 Content', '2 UI/UX audit', '3 Chair approval', '4 Implementation', '5 QA', 'Operations']

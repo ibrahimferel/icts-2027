@@ -1,0 +1,40 @@
+name: Bug report
+description: Something on the website is broken or looks wrong.
+labels: [bug, triage]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: https://.../committee
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device type
+      options: [Phone, Tablet, Laptop or desktop]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and screen width (if known)
+      placeholder: Chrome on Android, 390 px
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots

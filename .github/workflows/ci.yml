@@ -1,0 +1,122 @@
+# Continuous integration for the ICTS website.
+# Runs on every pull request and on pushes to main.
+# PHP 8.0 = current cPanel handler (ea-php80). PHP 8.2 = planned Vercel runtime (vercel-php@0.6.2).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: public_html/conf/icts
+
+jobs:
+  repo-hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fail if environment or secret files are tracked
+        run: |
+          if git ls-files | grep -E '(^|/)\.env(\..+)?$' | grep -v '\.env\.example$'; then
+            echo "::error::An .env file is tracked by git. Remove it and rotate any secrets it contained."
+            exit 1
+          fi
+          echo "No .env files tracked."
+      - name: Fail if APP_DEBUG=true is set outside .env.example
+        run: |
+          if git grep -n "APP_DEBUG=true" -- ':!**/.env.example' ':!*.md' ':!.github/**'; then
+            echo "::error::APP_DEBUG=true found in a tracked file."
+            exit 1
+          fi
+
+  tests:
+    name: Tests (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.2']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, openssl, pdo, tokenizer, xml, ctype, json, fileinfo
+          coverage: none
+      - name: Validate composer.json and composer.lock
+        run: composer validate --no-check-publish
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - name: Run PHPUnit
+        run: php vendor/bin/phpunit
+      - name: Smoke test public routes
+        run: |
+          php artisan serve --port=8000 > /tmp/serve.log 2>&1 &
+          sleep 3
+          for path in / /committee /guidelines /registration /program-schedule; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8000$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || { echo "::error::$path returned $code"; cat /tmp/serve.log; exit 1; }
+          done
+
+  code-style:
+    name: Code style (Laravel Pint)
+    runs-on: ubuntu-latest
+    # Non-blocking until the existing baseline is fixed (4 files fail as of 2026-12-07).
+    # The job stays green and reports problems as a warning annotation plus job summary.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Pint (report only)
+        run: |
+          if php vendor/bin/pint --test > pint.txt 2>&1; then
+            echo "Pint: no style issues." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Laravel Pint found style issues (non-blocking). See job summary."
+            { echo '### Pint style issues (non-blocking)'; echo '```'; cat pint.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat pint.txt
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    # Non-blocking for now: the Laravel 9 lock file has 86 known advisories (2026-12-07).
+    # Make blocking after the framework upgrade by removing the report-only wrapper.
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: Composer audit (report only)
+        run: |
+          if composer audit --locked --no-interaction > audit.txt 2>&1; then
+            echo "composer audit: no advisories." >> "$GITHUB_STEP_SUMMARY"
+          else
+            count=$(grep -o 'Found [0-9]* security vulnerability advisor[a-z]* affecting [0-9]* packages' audit.txt || true)
+            echo "::warning::composer audit reported advisories (non-blocking). ${count}"
+            { echo '### composer audit (non-blocking)'; echo "${count}"; echo '```'; cat audit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat audit.txt
