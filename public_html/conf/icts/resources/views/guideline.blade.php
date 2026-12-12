@@ -186,6 +186,12 @@
                 </p>
                 <ol class="flex flex-col space-y-2 list-disc ml-6 my-2">
                     <li>
+                        <a href="https://ieeexplore.ieee.org/document/11369509" class="hover:underline" target="_blank" rel="noopener noreferrer">2025 International Conference on Information &amp; Communication Technology and Systems (ICTS)</a>
+                    </li>
+                    <li>
+                        <a href="https://ieeexplore.ieee.org/xpl/conhome/10330802/proceeding" class="hover:underline" target="_blank" rel="noopener noreferrer">2023 International Conference on Information &amp; Communication Technology and Systems (ICTS)</a>
+                    </li>
+                    <li>
                         <a href="https://ieeexplore.ieee.org/xpl/conhome/9607426/proceeding" class="hover:underline" target="_blank">2021 International Conference on Information & Communication Technology and Systems (ICTS)</a>
                     </li>
                     <li>
